@@ -1,0 +1,900 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Free online favicon generator. Create ICO and PNG website icons, Apple Touch icons and Android app icons.">
+<meta name="theme-color" content="#5b55e7">
+<title>FaviconForge - Free Favicon & ICO Generator</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f6fa;
+    color: #202334;
+}
+
+header {
+    background: white;
+    padding: 22px 8%;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #5b55e7;
+}
+
+.hero {
+    text-align: center;
+    padding: 60px 20px 35px;
+}
+
+.hero h1 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #70758a;
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* ADVERTISEMENT SPACES */
+
+.ad-space {
+    width: 100%;
+    min-height: 100px;
+    margin: 30px auto;
+    background: #eeeef3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+    font-size: 13px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.ad-banner { min-height: 90px; }
+.ad-rectangle { min-height: 250px; max-width: 336px; }
+.ad-large { min-height: 280px; }
+
+/* GENERATOR */
+
+.generator {
+    background: white;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+}
+
+.upload {
+    display: block;
+    border: 2px dashed #c7c7e8;
+    border-radius: 12px;
+    padding: 45px 20px;
+    text-align: center;
+    cursor: pointer;
+    background: #fafaff;
+}
+
+.upload:hover {
+    border-color: #5b55e7;
+    background: #f3f2ff;
+}
+
+.upload h2 { margin-bottom: 10px; }
+.upload p { color: #777; font-size: 14px; margin-top: 5px; }
+
+input[type=file] { display: none; }
+
+.preview {
+    display: none;
+    text-align: center;
+    margin: 25px 0;
+}
+
+.preview img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 10px;
+}
+
+button {
+    border: none;
+    background: #5b55e7;
+    color: white;
+    padding: 13px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+button:hover { background: #4640ca; }
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.generate, .download-all {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.error {
+    color: #c62828;
+    margin-top: 15px;
+    text-align: center;
+}
+
+.success {
+    color: #21844a;
+    margin-top: 15px;
+    text-align: center;
+}
+
+.results {
+    display: none;
+    margin-top: 35px;
+}
+
+.results h2 { margin-bottom: 20px; }
+
+.results h3 {
+    margin: 25px 0 15px;
+}
+
+.icons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 15px;
+}
+
+.icon-card {
+    border: 1px solid #e7e7ed;
+    padding: 18px;
+    text-align: center;
+    border-radius: 12px;
+}
+
+.icon-card img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    margin-bottom: 12px;
+}
+
+.icon-card p {
+    font-weight: bold;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.icon-card button {
+    padding: 9px 12px;
+    font-size: 13px;
+}
+
+.instructions {
+    background: #f8f8ff;
+    border: 1px solid #e4e3ff;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 25px;
+}
+
+.instructions p {
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 12px;
+}
+
+.code-output {
+    width: 100%;
+    min-height: 180px;
+    resize: vertical;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 12px;
+    font-family: monospace;
+    font-size: 12px;
+    line-height: 1.5;
+    background: white;
+}
+
+.copy-button {
+    margin-top: 10px;
+}
+
+.info {
+    margin: 45px 0;
+    line-height: 1.7;
+}
+
+.info h2 { margin-bottom: 12px; }
+.info p { color: #555; }
+
+.info .section { margin-top: 24px; }
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #888;
+    font-size: 13px;
+}
+
+@media(max-width:600px) {
+    .hero h1 { font-size: 30px; }
+    .generator { padding: 20px; }
+    .container { padding: 12px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">FaviconForge.</div>
+</header>
+
+<section class="hero">
+    <h1>Free Favicon Generator</h1>
+    <p>Create complete website favicon packages in seconds.</p>
+</section>
+
+<main class="container">
+
+    <!-- ADVERTISEMENT 1 -->
+    <div class="ad-space ad-banner">Advertisement</div>
+
+    <div class="generator">
+
+        <label class="upload" for="file">
+            <h2>Upload your image</h2>
+            <p>Choose a PNG, JPG, WEBP or SVG image</p>
+            <p>Square images work best · Maximum 10 MB</p>
+        </label>
+
+        <input
+            type="file"
+            id="file"
+            accept="image/png,image/jpeg,image/webp,image/svg+xml"
+        >
+
+        <div class="preview" id="preview">
+            <h3>Image preview</h3>
+            <br>
+            <img id="previewImage" alt="Uploaded image preview">
+        </div>
+
+        <button class="generate" id="generate" disabled>
+            Generate complete favicon package
+        </button>
+
+        <p class="error" id="error" role="status"></p>
+        <p class="success" id="success" role="status"></p>
+
+        <!-- ADVERTISEMENT 2 -->
+        <div class="ad-space ad-rectangle">Advertisement</div>
+
+        <section class="results" id="results">
+
+            <h2>Your favicon files</h2>
+
+            <h3>Website icons</h3>
+            <div class="icons" id="icons"></div>
+
+            <h3>Additional files</h3>
+            <div class="icons" id="extraFiles"></div>
+
+            <button class="download-all" id="downloadAll">
+                Download complete package (ZIP)
+            </button>
+
+            <div class="instructions">
+                <h3>Install your favicons</h3>
+                <p>
+                    1. Extract the ZIP file into your website's root folder.
+                </p>
+                <p>
+                    2. Copy the following HTML into the
+                    <code>&lt;head&gt;</code> section of your website.
+                </p>
+
+                <textarea
+                    class="code-output"
+                    id="htmlOutput"
+                    readonly
+                ></textarea>
+
+                <button class="copy-button" id="copyCode">
+                    Copy HTML code
+                </button>
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- ADVERTISEMENT 3 -->
+    <div class="ad-space ad-large">Advertisement</div>
+
+    <section class="info">
+
+        <h2>What is a favicon?</h2>
+        <p>
+            A favicon is a small icon displayed beside your website's
+            name in browser tabs, bookmarks and other places.
+            It helps visitors recognise your website.
+        </p>
+
+        <div class="section">
+            <h2>How to use this favicon generator</h2>
+            <p>
+                Upload your logo or image and generate a complete
+                favicon package. Download your files and add them
+                to your website to customise its browser appearance.
+            </p>
+        </div>
+
+        <!-- ADVERTISEMENT 4 -->
+        <div class="ad-space ad-banner">Advertisement</div>
+
+        <div class="section">
+            <h2>Which favicon formats are included?</h2>
+            <p>
+                FaviconForge creates ICO and PNG icons, Apple Touch
+                icons, Android icons, a web manifest and an HTML
+                installation snippet.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- ADVERTISEMENT 5 -->
+    <div class="ad-space ad-banner">Advertisement</div>
+
+</main>
+
+<footer>
+    © 2026 FaviconForge · Free online favicon generator
+</footer>
+
+<script>
+
+const fileInput = document.getElementById("file");
+const preview = document.getElementById("preview");
+const previewImage = document.getElementById("previewImage");
+const generateButton = document.getElementById("generate");
+const results = document.getElementById("results");
+const iconsContainer = document.getElementById("icons");
+const extraFilesContainer = document.getElementById("extraFiles");
+const error = document.getElementById("error");
+const success = document.getElementById("success");
+
+let uploadedImage = null;
+let previewURL = null;
+let generatedFiles = [];
+let iconURLs = [];
+
+const pngSizes = [16, 32, 48, 180, 192, 512];
+const icoSizes = [16, 32, 48];
+
+function clearResults() {
+    generatedFiles = [];
+
+    iconURLs.forEach(url => URL.revokeObjectURL(url));
+    iconURLs = [];
+
+    iconsContainer.innerHTML = "";
+    extraFilesContainer.innerHTML = "";
+    results.style.display = "none";
+    success.textContent = "";
+}
+
+fileInput.addEventListener("change", function() {
+
+    const file = this.files[0];
+
+    error.textContent = "";
+    clearResults();
+
+    uploadedImage = null;
+    generateButton.disabled = true;
+
+    if (!file) return;
+
+    if (file.size > 10 * 1024 * 1024) {
+        error.textContent = "Please choose an image smaller than 10 MB.";
+        this.value = "";
+        return;
+    }
+
+    const allowedTypes = [
+        "image/png",
+        "image/jpeg",
+        "image/webp",
+        "image/svg+xml"
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+        error.textContent = "Please select a PNG, JPG, WEBP or SVG image.";
+        this.value = "";
+        return;
+    }
+
+    if (previewURL) URL.revokeObjectURL(previewURL);
+
+    previewURL = URL.createObjectURL(file);
+
+    const image = new Image();
+
+    image.onload = function() {
+        uploadedImage = image;
+        previewImage.src = previewURL;
+        preview.style.display = "block";
+        generateButton.disabled = false;
+    };
+
+    image.onerror = function() {
+        error.textContent = "Could not read this image. Try another file.";
+        uploadedImage = null;
+    };
+
+    image.src = previewURL;
+
+});
+
+/* CREATE PNG ICON */
+
+function createPNG(size) {
+
+    return new Promise((resolve, reject) => {
+
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+
+        const context = canvas.getContext("2d");
+
+        context.clearRect(0, 0, size, size);
+
+        const scale = Math.min(
+            size / uploadedImage.width,
+            size / uploadedImage.height
+        );
+
+        const width = uploadedImage.width * scale;
+        const height = uploadedImage.height * scale;
+
+        context.imageSmoothingEnabled = true;
+        context.imageSmoothingQuality = "high";
+
+        context.drawImage(
+            uploadedImage,
+            (size - width) / 2,
+            (size - height) / 2,
+            width,
+            height
+        );
+
+        canvas.toBlob(blob => {
+            if (blob) resolve(blob);
+            else reject(new Error("PNG creation failed."));
+        }, "image/png");
+
+    });
+
+}
+
+/* CREATE MULTI-SIZE ICO FILE */
+
+async function createICO(pngFiles) {
+
+    const images = [];
+
+    for (const size of icoSizes) {
+
+        const file = pngFiles.find(item => item.size === size);
+
+        if (!file) {
+            throw new Error("Missing ICO image size: " + size);
+        }
+
+        images.push({
+            size: size,
+            buffer: await file.blob.arrayBuffer()
+        });
+
+    }
+
+    const headerSize = 6;
+    const entrySize = 16;
+    const directorySize = headerSize + entrySize * images.length;
+
+    let totalSize = directorySize;
+
+    images.forEach(image => {
+        totalSize += image.buffer.byteLength;
+    });
+
+    const output = new ArrayBuffer(totalSize);
+    const view = new DataView(output);
+
+    // ICONDIR header
+    view.setUint16(0, 0, true);
+    view.setUint16(2, 1, true);
+    view.setUint16(4, images.length, true);
+
+    let offset = directorySize;
+
+    images.forEach((image, index) => {
+
+        const position = headerSize + index * entrySize;
+        const size = image.size;
+
+        view.setUint8(position, size === 256 ? 0 : size);
+        view.setUint8(position + 1, size === 256 ? 0 : size);
+        view.setUint8(position + 2, 0);
+        view.setUint8(position + 3, 0);
+
+        view.setUint16(position + 4, 1, true);
+        view.setUint16(position + 6, 32, true);
+
+        view.setUint32(
+            position + 8,
+            image.buffer.byteLength,
+            true
+        );
+
+        view.setUint32(position + 12, offset, true);
+
+        new Uint8Array(output, offset, image.buffer.byteLength)
+            .set(new Uint8Array(image.buffer));
+
+        offset += image.buffer.byteLength;
+
+    });
+
+    return new Blob([output], {type: "image/x-icon"});
+
+}
+
+/* DOWNLOAD FILE */
+
+function downloadBlob(blob, name) {
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = name;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+
+}
+
+/* SHOW FILE CARD */
+
+function addFileCard(container, name, blob, previewBlob = null) {
+
+    const card = document.createElement("div");
+    card.className = "icon-card";
+
+    if (previewBlob) {
+
+        const image = document.createElement("img");
+        const imageURL = URL.createObjectURL(previewBlob);
+
+        iconURLs.push(imageURL);
+
+        image.src = imageURL;
+        image.alt = name;
+
+        card.appendChild(image);
+
+    } else {
+
+        const icon = document.createElement("div");
+
+        icon.textContent = name.endsWith(".ico") ? "ICO" : "FILE";
+        icon.style.fontSize = "30px";
+        icon.style.fontWeight = "bold";
+        icon.style.color = "#5b55e7";
+        icon.style.padding = "18px 0";
+
+        card.appendChild(icon);
+
+    }
+
+    const label = document.createElement("p");
+    label.textContent = name;
+
+    const button = document.createElement("button");
+    button.textContent = "Download";
+
+    button.addEventListener("click", () => {
+        downloadBlob(blob, name);
+    });
+
+    card.append(label, button);
+    container.appendChild(card);
+
+}
+
+/* GENERATE COMPLETE PACKAGE */
+
+generateButton.addEventListener("click", async function() {
+
+    if (!uploadedImage) return;
+
+    error.textContent = "";
+    success.textContent = "";
+    clearResults();
+
+    generateButton.disabled = true;
+    generateButton.textContent = "Generating files...";
+
+    try {
+
+        const pngFiles = [];
+
+        for (const size of pngSizes) {
+
+            const blob = await createPNG(size);
+
+            pngFiles.push({
+                size: size,
+                name: size + "x" + size + ".png",
+                blob: blob
+            });
+
+        }
+
+        const icoBlob = await createICO(pngFiles);
+
+        const manifest = {
+            name: "My Website",
+            short_name: "Website",
+            icons: [
+                {
+                    src: "/192x192.png",
+                    sizes: "192x192",
+                    type: "image/png"
+                },
+                {
+                    src: "/512x512.png",
+                    sizes: "512x512",
+                    type: "image/png"
+                }
+            ],
+            theme_color: "#ffffff",
+            background_color: "#ffffff",
+            display: "standalone"
+        };
+
+        const browserConfig = `<?xml version="1.0" encoding="utf-8"?>
+<browserconfig>
+  <msapplication>
+    <tile>
+      <square150x150logo src="/192x192.png"/>
+      <TileColor>#ffffff</TileColor>
+    </tile>
+  </msapplication>
+</browserconfig>`;
+
+        const htmlCode = `<!-- FaviconForge website icons -->
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/32x32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/48x48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/180x180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/512x512.png">
+<link rel="manifest" href="/site.webmanifest">`;
+
+        const manifestBlob = new Blob(
+            [JSON.stringify(manifest, null, 2)],
+            {type: "application/manifest+json"}
+        );
+
+        const browserConfigBlob = new Blob(
+            [browserConfig],
+            {type: "application/xml"}
+        );
+
+        const htmlBlob = new Blob(
+            [htmlCode],
+            {type: "text/html"}
+        );
+
+        const readme = `FAVICONFORGE WEBSITE ICON PACKAGE
+
+FILES INCLUDED:
+- favicon.ico: Multi-size browser favicon
+- 16x16.png: Small browser icon
+- 32x32.png: Standard browser icon
+- 48x48.png: Larger browser icon
+- 180x180.png: Apple Touch icon
+- 192x192.png: Android icon
+- 512x512.png: Large Android icon
+- site.webmanifest: Web app manifest
+- browserconfig.xml: Browser tile configuration
+- favicon-setup.html: HTML installation code
+
+INSTALLATION:
+1. Upload all files to your website root directory.
+2. Open favicon-setup.html.
+3. Copy the HTML into the HEAD section of your website.
+4. Save and publish your website.
+
+Generated using FaviconForge.
+`;
+
+        const readmeBlob = new Blob(
+            [readme],
+            {type: "text/plain"}
+        );
+
+        // Save all files for ZIP download
+        generatedFiles = [
+            ...pngFiles.map(file => ({
+                name: file.name,
+                blob: file.blob
+            })),
+            {name: "favicon.ico", blob: icoBlob},
+            {name: "site.webmanifest", blob: manifestBlob},
+            {name: "browserconfig.xml", blob: browserConfigBlob},
+            {name: "favicon-setup.html", blob: htmlBlob},
+            {name: "README.txt", blob: readmeBlob}
+        ];
+
+        // Show PNG icons
+        pngFiles.forEach(file => {
+            addFileCard(
+                iconsContainer,
+                file.name,
+                file.blob,
+                file.blob
+            );
+        });
+
+        // Show additional files
+        addFileCard(extraFilesContainer, "favicon.ico", icoBlob);
+        addFileCard(extraFilesContainer, "site.webmanifest", manifestBlob);
+        addFileCard(extraFilesContainer, "browserconfig.xml", browserConfigBlob);
+        addFileCard(extraFilesContainer, "favicon-setup.html", htmlBlob);
+        addFileCard(extraFilesContainer, "README.txt", readmeBlob);
+
+        document.getElementById("htmlOutput").value = htmlCode;
+
+        results.style.display = "block";
+        success.textContent = "Your complete favicon package is ready!";
+
+        results.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    } catch (err) {
+
+        console.error(err);
+        error.textContent = "Something went wrong. Please try another image.";
+
+    } finally {
+
+        generateButton.disabled = false;
+        generateButton.textContent = "Generate complete favicon package";
+
+    }
+
+});
+
+/* ZIP DOWNLOAD */
+
+document.getElementById("downloadAll").addEventListener("click", async function() {
+
+    const button = this;
+
+    if (!window.JSZip) {
+        error.textContent = "ZIP library failed to load. Please refresh the page.";
+        return;
+    }
+
+    if (!generatedFiles.length) return;
+
+    button.disabled = true;
+    button.textContent = "Preparing ZIP...";
+
+    try {
+
+        const zip = new JSZip();
+
+        generatedFiles.forEach(file => {
+            zip.file(file.name, file.blob);
+        });
+
+        const zipBlob = await zip.generateAsync({
+            type: "blob"
+        });
+
+        downloadBlob(zipBlob, "faviconforge-complete-package.zip");
+
+    } catch (err) {
+
+        console.error(err);
+        error.textContent = "Could not create ZIP. Try downloading files individually.";
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Download complete package (ZIP)";
+
+    }
+
+});
+
+/* COPY INSTALLATION CODE */
+
+document.getElementById("copyCode").addEventListener("click", async function() {
+
+    const code = document.getElementById("htmlOutput").value;
+    const button = this;
+
+    try {
+
+        await navigator.clipboard.writeText(code);
+        button.textContent = "Copied!";
+
+    } catch (err) {
+
+        const textarea = document.getElementById("htmlOutput");
+        textarea.select();
+
+        try {
+            document.execCommand("copy");
+            button.textContent = "Copied!";
+        } catch {
+            button.textContent = "Select and copy the code";
+        }
+
+    }
+
+    setTimeout(() => {
+        button.textContent = "Copy HTML code";
+    }, 2000);
+
+});
+
+</script>
+
+</body>
+</html>
