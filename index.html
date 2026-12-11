@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,7 +6,6 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'G-91FR16V168');
 </script>
 
@@ -65,26 +63,6 @@ header {
     margin: auto;
     padding: 20px;
 }
-
-/* ADVERTISEMENT SPACES */
-
-.ad-space {
-    width: 100%;
-    min-height: 100px;
-    margin: 30px auto;
-    background: #eeeef3;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #888;
-    font-size: 13px;
-    border-radius: 10px;
-    text-align: center;
-}
-
-.ad-banner { min-height: 90px; }
-.ad-rectangle { min-height: 250px; max-width: 336px; }
-.ad-large { min-height: 280px; }
 
 /* GENERATOR */
 
@@ -277,9 +255,6 @@ footer {
 
 <main class="container">
 
-    <!-- ADVERTISEMENT 1 -->
-    <div class="ad-space ad-banner">Advertisement</div>
-
     <div class="generator">
 
         <label class="upload" for="file">
@@ -306,9 +281,6 @@ footer {
 
         <p class="error" id="error" role="status"></p>
         <p class="success" id="success" role="status"></p>
-
-        <!-- ADVERTISEMENT 2 -->
-        <div class="ad-space ad-rectangle">Advertisement</div>
 
         <section class="results" id="results">
 
@@ -349,9 +321,6 @@ footer {
 
     </div>
 
-    <!-- ADVERTISEMENT 3 -->
-    <div class="ad-space ad-large">Advertisement</div>
-
     <section class="info">
 
         <h2>What is a favicon?</h2>
@@ -370,9 +339,6 @@ footer {
             </p>
         </div>
 
-        <!-- ADVERTISEMENT 4 -->
-        <div class="ad-space ad-banner">Advertisement</div>
-
         <div class="section">
             <h2>Which favicon formats are included?</h2>
             <p>
@@ -383,9 +349,6 @@ footer {
         </div>
 
     </section>
-
-    <!-- ADVERTISEMENT 5 -->
-    <div class="ad-space ad-banner">Advertisement</div>
 
 </main>
 
@@ -554,7 +517,6 @@ async function createICO(pngFiles) {
     const output = new ArrayBuffer(totalSize);
     const view = new DataView(output);
 
-    // ICONDIR header
     view.setUint16(0, 0, true);
     view.setUint16(2, 1, true);
     view.setUint16(4, images.length, true);
@@ -773,7 +735,6 @@ Generated using FaviconForge.
             {type: "text/plain"}
         );
 
-        // Save all files for ZIP download
         generatedFiles = [
             ...pngFiles.map(file => ({
                 name: file.name,
@@ -786,7 +747,6 @@ Generated using FaviconForge.
             {name: "README.txt", blob: readmeBlob}
         ];
 
-        // Show PNG icons
         pngFiles.forEach(file => {
             addFileCard(
                 iconsContainer,
@@ -796,7 +756,6 @@ Generated using FaviconForge.
             );
         });
 
-        // Show additional files
         addFileCard(extraFilesContainer, "favicon.ico", icoBlob);
         addFileCard(extraFilesContainer, "site.webmanifest", manifestBlob);
         addFileCard(extraFilesContainer, "browserconfig.xml", browserConfigBlob);
